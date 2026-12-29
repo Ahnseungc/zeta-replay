@@ -1,0 +1,23 @@
+# v1.0.0 같은 태그를 올리면 설치용 zip이 붙은 릴리스를 만듭니다.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: cp -r apps/extension/dist zeta-replay && zip -r zeta-replay.zip zeta-replay
+      - run: gh release create "$GITHUB_REF_NAME" zeta-replay.zip --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

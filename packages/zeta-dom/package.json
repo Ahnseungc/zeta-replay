@@ -1,0 +1,9 @@
+{
+  "name": "@zeta-replay/zeta-dom",
+  "version": "0.0.0",
+  "private": true,
+  "description": "제타 화면에서 입력창과 채팅방 정보를 읽는 코드",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.js"
+}

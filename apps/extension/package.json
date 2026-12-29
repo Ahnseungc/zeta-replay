@@ -1,0 +1,21 @@
+{
+  "name": "@zeta-replay/extension",
+  "version": "1.0.1",
+  "private": true,
+  "description": "크롬 익스텐션 앱",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node build.mjs --watch",
+    "build": "node build.mjs",
+    "test:e2e": "node --test e2e/extension.test.mjs"
+  },
+  "dependencies": {
+    "@zeta-replay/challenges": "*",
+    "@zeta-replay/zeta-dom": "*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0"
+  }
+}

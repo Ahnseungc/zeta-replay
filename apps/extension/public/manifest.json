@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "2회차 모드 for zeta",
+  "description": "이미 공략한 제타 캐릭터를 조건을 걸고 다시 깨 보세요.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://zeta-ai.io/*"
+      ],
+      "js": [
+        "page.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://frame.pingpong.ai/*"
+      ],
+      "all_frames": true,
+      "js": [
+        "chat.js"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "zeta-replay",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @zeta-replay/extension",
+    "build": "npm run build -w @zeta-replay/extension",
+    "test": "npm test --workspaces --if-present",
+    "test:e2e": "npm run build && npm run test:e2e -w @zeta-replay/extension"
+  }
+}

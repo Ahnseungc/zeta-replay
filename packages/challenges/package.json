@@ -1,0 +1,15 @@
+{
+  "name": "@zeta-replay/challenges",
+  "version": "0.0.0",
+  "private": true,
+  "description": "도전 목록과 판정 규칙",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./share": "./src/share.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
